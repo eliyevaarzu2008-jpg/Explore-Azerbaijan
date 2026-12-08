@@ -28,11 +28,11 @@ pnpm start
 
 Ana səhifənin dil ünvanları `/`, `/en` və `/ru`-dur. Digər bölmələr `/az`, `/en` və ya `/ru` prefiksindən istifadə edir. Sevimlilər və səyahət planı həmin brauzerdə saxlanır. Şəkillərin bir hissəsi xarici foto mənbələrindən gəlir, bölgə xəritələri isə OpenStreetMap vasitəsilə göstərilir. Mənbələr bölgə və yemək səhifələrində qeyd olunub.
 
-## GitHub və Vercel
+## GitHub və Netlify
 
-1. GitHub repozitoriyasının kökü kimi bu daxili layihə qovluğunu seçin. `pnpm-lock.yaml`, `pnpm-workspace.yaml` və `vercel.json` fayllarını mənbə kodu ilə birlikdə saxlayın.
-2. Repozitoriyanı Vercel-ə qoşduqda **Next.js** presetini və **Node.js 24.x** seçin. `vercel.json` quraşdırma və build üçün layihədəki pnpm versiyasını çağırır.
-3. Production domeni məlumdursa, Vercel-in Production mühitində `SITE_URL` dəyişənini tam HTTPS ünvanına təyin edin. Dəyişən boşdursa, tətbiq Vercel-in verdiyi production hostundan istifadə edir. Origin məlum olduqda canonical ünvanlar, dil alternativləri və sitemap həmin origin əsasında hazırlanır. Preview mühitində `robots.txt` indeksləməni bağlayır.
-4. Təsdiqlənmiş yayımda production ünvanını, `/robots.txt`, `/sitemap.xml`, digər dil ünvanlarını və bir bölgə xəritəsini yoxlayın.
+1. Layihə qovluğunu GitHub repozitoriyasının kökü kimi istifadə edin. Mənbə kodu ilə birlikdə `pnpm-lock.yaml`, `pnpm-workspace.yaml` və `netlify.toml` fayllarını saxlayın.
+2. Netlify-ın Free planında GitHub repozitoriyasını import edin və production budağını seçin. `netlify.toml` Node.js 24, `pnpm build` və `.next` çıxışını təyin edir. Netlify Next.js üçün OpenNext adapterini avtomatik tətbiq edir.
+3. Canonical ünvanlar və sitemap üçün Netlify saytın əsas ünvanını `URL` dəyişəni ilə təmin edir. Fərqli bir əsas ünvan lazım olduqda Netlify build mühitində `SITE_URL` təyin edin. Önizləmə mühitlərində indeksləmə söndürülür.
+4. Yayımdan sonra üç dilin ana səhifəsini, `/robots.txt`, `/sitemap.xml` və bir bölgə xəritəsini yoxlayın.
 
-[Vercel build parametrləri](https://vercel.com/docs/builds/configure-a-build)
+[Netlify-də Next.js](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/)

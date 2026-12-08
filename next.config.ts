@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    turbopackPluginRuntimeStrategy: process.env.LOCAL_BUILD_WORKERS === "1" ? "forceWorkerThreads" : undefined,
+  },
   async headers() {
     return [{
       source: "/:path*",

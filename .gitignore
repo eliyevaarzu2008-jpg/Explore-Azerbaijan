@@ -36,6 +36,14 @@ yarn-error.log*
 
 # vercel
 .vercel
+/.netlify/
+/Explore_Azerbaijan
+/Explore_Azerbaijan.zip
+/public/file.svg
+/public/globe.svg
+/public/next.svg
+/public/vercel.svg
+/public/window.svg
 
 # typescript
 *.tsbuildinfo
