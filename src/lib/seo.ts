@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { locales, localizedPath, type Locale } from "./locale";
 
 export const siteName = "Explore Azerbaijan";
-const configuredOrigin = process.env.SITE_URL || (process.env.NETLIFY === "true" ? process.env.URL : undefined);
+const configuredOrigin = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
 export const siteOrigin = configuredOrigin ? new URL(configuredOrigin).origin : undefined;
-export const allowIndexing = Boolean(siteOrigin) && (process.env.NETLIFY !== "true" || process.env.CONTEXT === "production");
 export const rootMetadata: Metadata = {
   title: { default: siteName, template: `%s | ${siteName}` },
   applicationName: siteName,
@@ -55,7 +54,7 @@ export function localizedMetadata(locale: Locale, section: string, title: string
     title: { absolute: `${title} | ${siteName}` },
     description,
     alternates: url && index ? { canonical: url, languages: alternateLanguages(section) } : undefined,
-    robots: index && allowIndexing ? undefined : { index: false, follow: true },
+    robots: index && process.env.VERCEL_ENV !== "preview" ? undefined : { index: false, follow: true },
     openGraph: {
       title: `${title} | ${siteName}`, description, url, siteName, type: "website",
       locale: { az: "az_AZ", en: "en_GB", ru: "ru_RU" }[locale],
